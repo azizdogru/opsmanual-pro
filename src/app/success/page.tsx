@@ -1,4 +1,5 @@
 'use client';
+import { openPolarCheckoutPopup } from '@/lib/polarClient';
 
 import React, { useEffect, useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
@@ -7,7 +8,6 @@ import confetti from 'canvas-confetti';
 import { INDUSTRY_MAP, INDUSTRIES } from '@/data/industries';
 import { generateIndustryDocx } from '@/lib/docxGenerator';
 import {
-import { openPolarCheckoutPopup } from '@/lib/polarClient';
   CheckCircle2,
   Download,
   FileText,
