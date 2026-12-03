@@ -11,7 +11,7 @@ import Footer from '@/components/Footer';
 export const metadata: Metadata = {
   metadataBase: new URL('https://opsmanual-pro.vercel.app'),
   alternates: {
-    canonical: 'https://opsmanual-pro.vercel.app',
+    canonical: '/',
   },
   title: 'OpsManual Pro | Enterprise SOP Templates & Employee Handbooks',
   description:

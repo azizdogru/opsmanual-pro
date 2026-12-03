@@ -11,13 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
-    const vsRoutes: MetadataRoute.Sitemap = [
-    {
-      url: `${baseUrl}/vs/legalzoom`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
+  const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}/about`,
       lastModified: new Date(),
@@ -36,22 +30,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.5,
     },
-    {
-      url: `${baseUrl}/vs/rocket-lawyer`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
   ];
 
   return [
-    ...vsRoutes,
     {
-      url: baseUrl,
+      url: `${baseUrl}/`,
       lastModified: new Date(),
       changeFrequency: 'daily' as const,
       priority: 1.0,
     },
     ...industryUrls,
+    ...staticRoutes,
   ];
 }

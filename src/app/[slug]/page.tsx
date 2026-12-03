@@ -190,9 +190,87 @@ export default function IndustryKitPage({ params }: Props) {
               </div>
               <h3 className="text-base font-bold text-white">Printable 2-Page Shift Audit PDF</h3>
               <p className="text-xs text-zinc-400 mt-2 leading-relaxed">
-                Ready-to-print daily opening/closing punchlists and HACCP temperature/equipment verification log designed for back-of-house clipboard auditing.
+                Ready-to-print daily opening/closing punchlists and compliance verification log designed for {kit.name} operational auditing.
               </p>
             </div>
+          </div>
+        </section>
+
+        {/* Statutory Employment Policies & Compliance Matrix (SSR) */}
+        <section className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-8 space-y-6">
+          <div>
+            <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+              {kit.standardBadge}
+            </span>
+            <h2 className="text-2xl font-bold text-white mt-1">
+              {kit.name} Statutory Policies &amp; Governance ({kit.companyPolicies.length} Clauses)
+            </h2>
+            <p className="text-xs text-zinc-400 mt-1">
+              Every policy clause included in the {kit.name} handbook maps directly to applicable federal and industry compliance standards.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {kit.companyPolicies.map((pol) => (
+              <div key={pol.code} className="rounded-xl border border-zinc-800 bg-zinc-950 p-5 space-y-2">
+                <div className="flex items-center justify-between gap-2 text-[11px]">
+                  <span className="font-mono font-bold text-emerald-400">{pol.code}</span>
+                  <span className="text-zinc-500">{pol.category}</span>
+                </div>
+                <h3 className="text-sm font-bold text-white">{pol.name}</h3>
+                <p className="text-xs text-zinc-400 leading-relaxed">{pol.purpose}</p>
+                <div className="pt-2 border-t border-zinc-900 text-[11px] text-zinc-500">
+                  <strong className="text-zinc-300">Legal Reference:</strong> {pol.statutoryLegalReference}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Complete SOP Procedure Directory (SSR) */}
+        <section className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-8 space-y-6">
+          <div>
+            <h2 className="text-2xl font-bold text-white">
+              Included {kit.name} Standard Operating Procedures ({kit.comprehensiveSops.length} SOPs)
+            </h2>
+            <p className="text-xs text-zinc-400 mt-1">
+              Step-by-step operational protocols engineered for {kit.industry} teams to cut onboarding time by an average of {kit.averageOnboardingReductionDays} days.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {kit.comprehensiveSops.map((sop) => (
+              <div key={sop.code} className="rounded-xl border border-zinc-800 bg-zinc-950 p-5 space-y-2">
+                <div className="flex items-center justify-between gap-2 text-[11px]">
+                  <span className="font-mono font-bold text-emerald-400">{sop.code}</span>
+                  <span className="text-zinc-500">{sop.department} • {sop.frequency}</span>
+                </div>
+                <h3 className="text-sm font-bold text-white">{sop.title}</h3>
+                <p className="text-xs text-zinc-400 leading-relaxed">{sop.objective}</p>
+                <div className="text-[11px] text-zinc-500">
+                  <strong className="text-zinc-300">Owner:</strong> {sop.responsibility}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Related Industry Operations Kits (Internal Linking) */}
+        <section className="space-y-4">
+          <h2 className="text-xl font-bold text-white">Related Industry SOP &amp; Handbook Kits</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            {INDUSTRIES.filter((item) => item.slug !== kit.slug)
+              .sort((a, b) => (a.industry === kit.industry ? -1 : b.industry === kit.industry ? 1 : 0))
+              .slice(0, 6)
+              .map((related) => (
+                <Link
+                  key={related.slug}
+                  href={`/${related.slug}`}
+                  className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-4 hover:border-emerald-500/40 transition block"
+                >
+                  <div className="text-[11px] text-emerald-400 font-semibold">{related.industry}</div>
+                  <div className="text-sm font-bold text-white mt-1">{related.name}</div>
+                  <div className="text-xs text-zinc-400 mt-1">{related.sopProcedureCount} SOPs • {related.verifiedPageCount} Pages</div>
+                </Link>
+              ))}
           </div>
         </section>
 

@@ -81,8 +81,6 @@ export default function Footer() {
             <Link href="/disclaimer" className="hover:text-slate-300 transition">Disclaimer &amp; Refund</Link>
             <Link href="/privacy" className="hover:text-slate-300 transition">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-slate-300 transition">Terms of Service</Link>
-            <Link href="/vs/legalzoom" className="hover:text-slate-300 transition">vs LegalZoom</Link>
-            <Link href="/vs/rocket-lawyer" className="hover:text-slate-300 transition">vs Rocket Lawyer</Link>
             <Link href="/" className="hover:text-zinc-300">Home</Link>
             <Link href="/#industries" className="hover:text-zinc-300">All Kits</Link>
             <Link href="/#pricing" className="hover:text-zinc-300">Pricing</Link>
