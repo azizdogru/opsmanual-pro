@@ -149,7 +149,7 @@ export async function POST(req: NextRequest) {
         </ul>
       </div>
 
-      ${receiptUrl ? `<p style="font-size: 13px; color: #64748b;">Official Lemon Squeezy Receipt: <a href="${receiptUrl}" style="color: #2563eb;">View Receipt</a></p>` : ''}
+      ${receiptUrl ? `<p style="font-size: 13px; color: #64748b;">Official Payment Receipt: <a href="${receiptUrl}" style="color: #2563eb;">View Receipt</a></p>` : ''}
     </div>
     <div class="footer">
       <p>OpsManual Pro • Enterprise SOP & Employee Handbook Suite • 256-Bit SSL Encrypted</p>
