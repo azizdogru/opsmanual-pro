@@ -103,7 +103,9 @@ export async function POST(req: NextRequest) {
       const downloadToken = createDownloadToken('opsmanual_download', 720);
 
       const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://opsmanual-pro.vercel.app';
-      const accessUrl = `${baseUrl}/success?order=${orderNumber}&token=${encodeURIComponent(downloadToken)}`;
+      const planParam = typeof customData.plan === 'string' ? customData.plan : typeof customData.tier === 'string' ? customData.tier : 'single';
+      const industryParam = typeof customData.industry === 'string' ? customData.industry : '';
+      const accessUrl = `${baseUrl}/success?order=${orderNumber}&plan=${encodeURIComponent(planParam)}${industryParam ? `&industry=${encodeURIComponent(industryParam)}` : ''}&token=${encodeURIComponent(downloadToken)}`;
 
       // Automated email delivery via Resend API
       const resendApiKey = process.env.RESEND_API_KEY;
