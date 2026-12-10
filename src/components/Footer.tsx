@@ -1,19 +1,10 @@
-import { SisterTools } from './SisterTools';
-import { TrustBar } from './TrustBar';
-import { SeoSchema } from './SeoSchema';
-import { DwellTimeWidget } from './DwellTimeWidget';
-import { OrderBumpCard } from './OrderBumpCard';
-
 import Link from 'next/link';
-import { BookOpen, ShieldCheck, Heart } from 'lucide-react';
+import { BookOpen, ShieldCheck } from 'lucide-react';
 
 export default function Footer() {
   return (
     <footer className="border-t border-zinc-900 bg-zinc-950 py-12 text-zinc-400">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <DwellTimeWidget />
-        <OrderBumpCard />
-        <TrustBar />
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
           <div className="md:col-span-2 space-y-4">
             <div className="flex items-center gap-2">
@@ -68,14 +59,12 @@ export default function Footer() {
           </div>
         </div>
 
-        <SisterTools />
-
         <div className="border-t border-zinc-900 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
 
           <div>
-            © {new Date().getFullYear()} OpsManual Pro. All rights reserved. Built for operational excellence & B2B compliance.
+            © {new Date().getFullYear()} OpsManual Pro. All rights reserved. Built for operational excellence &amp; B2B compliance.
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4">
             <Link href="/about" className="hover:text-slate-300 transition">About Us</Link>
             <Link href="/contact" className="hover:text-slate-300 transition">Contact</Link>
             <Link href="/disclaimer" className="hover:text-slate-300 transition">Disclaimer &amp; Refund</Link>
@@ -86,8 +75,6 @@ export default function Footer() {
             <Link href="/#pricing" className="hover:text-zinc-300">Pricing</Link>
           </div>
         </div>
-
-              <SeoSchema />
       </div>
     </footer>
   );

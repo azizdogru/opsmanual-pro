@@ -63,8 +63,75 @@ export default function IndustryKitPage({ params }: Props) {
     notFound();
   }
 
+  const pageUrl = `https://opsmanual-pro.vercel.app/${kit.slug}`;
+  const softwareSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: `${kit.name} SOP & Employee Handbook Kit`,
+    description:
+      kit.metaDescription ||
+      `Turnkey ${kit.name} Standard Operating Procedures and onboarding handbook (${kit.verifiedPageCount} pages, ${kit.sopProcedureCount} SOPs).`,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Microsoft Word, Google Docs, PDF',
+    url: pageUrl,
+    offers: {
+      '@type': 'Offer',
+      price: '39.00',
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+      url: pageUrl,
+    },
+  };
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://opsmanual-pro.vercel.app' },
+      { '@type': 'ListItem', position: 2, name: 'Operations Manuals', item: 'https://opsmanual-pro.vercel.app/#industries' },
+      { '@type': 'ListItem', position: 3, name: kit.name, item: pageUrl },
+    ],
+  };
+
+  const industryFaqs = [
+    {
+      q: `What compliance standards are covered in the ${kit.name} SOP manual?`,
+      a: `This ${kit.verifiedPageCount}-page ${kit.industry} operations kit follows ${kit.standardBadge} guidelines and includes ${kit.companyPolicies.length} HR/governance policies (${kit.companyPolicies.map((p) => p.code).join(', ')}) alongside ${kit.sopProcedureCount} detailed SOP workflows.`,
+    },
+    {
+      q: `Which daily shift punchlists and onboarding milestones are included for ${kit.name}?`,
+      a: `It includes ${kit.checklistCount} printable shift checklists (${kit.dailyChecklists.map((c) => c.name).slice(0, 3).join('; ')}) plus a structured ${kit.onboardingRoadmap.length}-stage onboarding roadmap designed to reduce ramp-up time by ~${kit.averageOnboardingReductionDays} days.`,
+    },
+    {
+      q: `Can we customize these ${kit.name} documents for multiple locations?`,
+      a: `Yes. Every kit delivers unlocked Microsoft Word (.docx), Google Docs compatible templates, and printable 2-page Shift Audit PDFs with commercial perpetual usage rights.`,
+    },
+  ];
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: industryFaqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  };
+
   return (
     <div className="relative overflow-hidden pb-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       {/* Breadcrumb */}
       <div className="border-b border-zinc-800/80 bg-zinc-900/40">
         <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-2.5 text-xs text-zinc-400 sm:px-6 lg:px-8">
@@ -245,9 +312,92 @@ export default function IndustryKitPage({ params }: Props) {
                 </div>
                 <h3 className="text-sm font-bold text-white">{sop.title}</h3>
                 <p className="text-xs text-zinc-400 leading-relaxed">{sop.objective}</p>
-                <div className="text-[11px] text-zinc-500">
-                  <strong className="text-zinc-300">Owner:</strong> {sop.responsibility}
+                <div className="space-y-1 pt-1 text-[11px] text-zinc-500">
+                  <div>
+                    <strong className="text-zinc-300">Owner:</strong> {sop.responsibility}
+                  </div>
+                  <div>
+                    <strong className="text-zinc-300">Verification:</strong> {sop.verificationStandard}
+                  </div>
+                  <div>
+                    <strong className="text-zinc-300">Standard:</strong> {sop.regulatoryStandard}
+                  </div>
                 </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Daily Shift Checklists (SSR) */}
+        {kit.dailyChecklists && kit.dailyChecklists.length > 0 && (
+          <section className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-8 space-y-6">
+            <div>
+              <h2 className="text-2xl font-bold text-white">
+                {kit.name} Shift Audit Punchlists ({kit.dailyChecklists.length} Checklists)
+              </h2>
+              <p className="text-xs text-zinc-400 mt-1">
+                Printable opening, shift-change, and closing checklists tailored to {kit.name} teams.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {kit.dailyChecklists.map((chk, cIdx) => (
+                <div key={cIdx} className="rounded-xl border border-zinc-800 bg-zinc-950 p-5 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-sm font-bold text-white">{chk.name}</h3>
+                    <span className="text-[11px] font-mono text-emerald-400">{chk.shiftTime}</span>
+                  </div>
+                  <div className="text-[11px] text-zinc-400">
+                    Responsible Role: <strong className="text-zinc-200">{chk.responsibleRole}</strong>
+                  </div>
+                  <ul className="space-y-1.5 text-xs text-zinc-400 list-disc pl-4">
+                    {chk.tasks.map((task, tIdx) => (
+                      <li key={tIdx}>{task}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* 90-Day New Hire Onboarding Roadmap (SSR) */}
+        {kit.onboardingRoadmap && kit.onboardingRoadmap.length > 0 && (
+          <section className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-8 space-y-6">
+            <div>
+              <h2 className="text-2xl font-bold text-white">
+                {kit.name} New-Hire Onboarding Roadmap
+              </h2>
+              <p className="text-xs text-zinc-400 mt-1">
+                Structured milestones to cut new employee training time by {kit.averageOnboardingReductionDays} days.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {kit.onboardingRoadmap.map((ms, mIdx) => (
+                <div key={mIdx} className="rounded-xl border border-zinc-800 bg-zinc-950 p-5 space-y-2">
+                  <div className="text-xs font-mono font-bold text-emerald-400">{ms.dayWindow}</div>
+                  <h3 className="text-sm font-bold text-white">{ms.learningObjective}</h3>
+                  <ul className="space-y-1 text-xs text-zinc-400 list-disc pl-4">
+                    {ms.deliverables.map((del, dIdx) => (
+                      <li key={dIdx}>{del}</li>
+                    ))}
+                  </ul>
+                  <div className="pt-2 border-t border-zinc-900 text-[11px] text-zinc-400">
+                    <strong className="text-zinc-200">Sign-Off Criterion:</strong> {ms.evaluationCriterion}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Industry FAQ */}
+        <section className="space-y-4">
+          <h2 className="text-xl font-bold text-white">{kit.name} Operations &amp; Compliance FAQ</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {industryFaqs.map((faq, fIdx) => (
+              <div key={fIdx} className="rounded-xl border border-zinc-800 bg-zinc-900/40 p-5 space-y-2">
+                <h3 className="text-xs font-bold text-white">{faq.q}</h3>
+                <p className="text-xs text-zinc-400 leading-relaxed">{faq.a}</p>
               </div>
             ))}
           </div>

@@ -7,16 +7,11 @@ export function OrganizationSchema() {
     '@id': 'https://opsmanual-pro.vercel.app/#organization',
     name: 'OpsManual Pro',
     url: 'https://opsmanual-pro.vercel.app',
-    parentOrganization: {
-      '@type': 'Organization',
-      name: 'Legal Delivery Portal',
-      url: 'https://legaldeliveryportal.com',
-    },
     founder: {
       '@type': 'Person',
       name: 'Aziz Dogru',
       honorificSuffix: 'LL.B.',
-      jobTitle: 'Founder & Legal Document Architect',
+      jobTitle: 'Founder & Compliance Systems Architect',
       alumniOf: {
         '@type': 'CollegeOrUniversity',
         name: 'Hacettepe University Faculty of Law',

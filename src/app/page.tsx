@@ -2,6 +2,9 @@ import Link from 'next/link';
 import { INDUSTRIES } from '@/data/industries';
 import CheckoutButton from '@/components/CheckoutButton';
 import ComplianceAuditSimulator from '@/components/ComplianceAuditSimulator';
+import { DwellTimeWidget } from '@/components/DwellTimeWidget';
+import { TrustBar } from '@/components/TrustBar';
+import { SeoSchema } from '@/components/SeoSchema';
 import {
   BookOpen,
   FileText,
@@ -373,6 +376,13 @@ export default function HomePage() {
             </span>
           </div>
         </div>
+      </section>
+
+      {/* Interactive Operations Kit Finder & Trust Signals (Homepage Only) */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-12">
+        <DwellTimeWidget />
+        <TrustBar />
+        <SeoSchema />
       </section>
     </div>
   );
