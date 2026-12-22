@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { INDUSTRY_MAP, INDUSTRIES } from '@/data/industries';
+import { INDUSTRY_PROFILES } from '@/data/industryProfiles';
 import CheckoutButton from '@/components/CheckoutButton';
 import SopInteractiveViewer from '@/components/SopInteractiveViewer';
 import {
@@ -35,9 +36,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!kit) return {};
 
   const title = kit.metaTitle || `${kit.name} SOP Template & Employee Handbook (Word .docx, Google Docs)`;
-  const description =
+  const rawDesc =
     kit.metaDescription ||
-    `Turnkey ${kit.name} Standard Operating Procedures (SOPs) and employee onboarding handbook. Fully editable in Microsoft Word (.docx), Google Docs, and printable PDF.`;
+    `Turnkey ${kit.name} Standard Operating Procedures (SOPs) and employee onboarding handbook. Editable in Microsoft Word (.docx), Google Docs, and printable PDF.`;
+  const description = rawDesc.replace(/\bofficial\s+/gi, '');
 
   const canonicalUrl = `https://opsmanual-pro.vercel.app/${params.slug}`;
 
@@ -93,18 +95,18 @@ export default function IndustryKitPage({ params }: Props) {
     ],
   };
 
+  const profile = INDUSTRY_PROFILES[kit.slug];
+
   const industryFaqs = [
+    ...(profile
+      ? [
+          { q: profile.uniqueFaq1Q, a: profile.uniqueFaq1A },
+          { q: profile.uniqueFaq2Q, a: profile.uniqueFaq2A },
+        ]
+      : []),
     {
-      q: `What compliance standards are covered in the ${kit.name} SOP manual?`,
-      a: `This ${kit.verifiedPageCount}-page ${kit.industry} operations kit follows ${kit.standardBadge} guidelines and includes ${kit.companyPolicies.length} HR/governance policies (${kit.companyPolicies.map((p) => p.code).join(', ')}) alongside ${kit.sopProcedureCount} detailed SOP workflows.`,
-    },
-    {
-      q: `Which daily shift punchlists and onboarding milestones are included for ${kit.name}?`,
-      a: `It includes ${kit.checklistCount} printable shift checklists (${kit.dailyChecklists.map((c) => c.name).slice(0, 3).join('; ')}) plus a structured ${kit.onboardingRoadmap.length}-stage onboarding roadmap designed to reduce ramp-up time by ~${kit.averageOnboardingReductionDays} days.`,
-    },
-    {
-      q: `Can we customize these ${kit.name} documents for multiple locations?`,
-      a: `Yes. Every kit delivers unlocked Microsoft Word (.docx), Google Docs compatible templates, and printable 2-page Shift Audit PDFs with commercial perpetual usage rights.`,
+      q: `What file formats are delivered in the ${kit.name} kit?`,
+      a: `Unlocked Microsoft Word (.docx), Google Docs-ready files, and a 2-page printable Shift Audit PDF (${kit.verifiedPageCount} pages total, ${kit.sopProcedureCount} SOPs) with commercial perpetual usage rights.`,
     },
   ];
 
@@ -263,132 +265,79 @@ export default function IndustryKitPage({ params }: Props) {
           </div>
         </section>
 
-        {/* Statutory Employment Policies & Compliance Matrix (SSR) */}
-        <section className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-8 space-y-6">
-          <div>
-            <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
-              {kit.standardBadge}
+        {/* Industry-Specific Operational Risk & Compliance Brief (Unique per Business Type) */}
+        {profile && (
+          <section className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 sm:p-8 space-y-6">
+            <div className="border-b border-zinc-800 pb-4">
+              <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                {kit.name} Operational Blueprint
+              </span>
+              <h2 className="text-2xl font-bold text-white mt-1">
+                {kit.name} Regulatory Scope, Equipment &amp; Shift Risk Controls
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+              <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-5 space-y-1.5">
+                <div className="font-bold text-emerald-400 uppercase tracking-wider text-[11px]">Governing Regulators</div>
+                <p className="text-zinc-300 leading-relaxed">{profile.regulator}</p>
+              </div>
+              <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-5 space-y-1.5">
+                <div className="font-bold text-emerald-400 uppercase tracking-wider text-[11px]">Core Systems &amp; Equipment</div>
+                <p className="text-zinc-300 leading-relaxed">{profile.coreEquipment}</p>
+              </div>
+              <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-5 space-y-1.5">
+                <div className="font-bold text-emerald-400 uppercase tracking-wider text-[11px]">Shift &amp; Staffing Model</div>
+                <p className="text-zinc-300 leading-relaxed">{profile.staffingModel}</p>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <div className="rounded-xl border border-amber-500/20 bg-amber-950/10 p-5 space-y-1.5">
+                <div className="font-bold text-amber-300 uppercase tracking-wider text-[11px]">Daily Operational Bottlenecks</div>
+                <p className="text-zinc-300 leading-relaxed">{profile.dailyBottlenecks}</p>
+              </div>
+              <div className="rounded-xl border border-emerald-500/20 bg-emerald-950/10 p-5 space-y-1.5">
+                <div className="font-bold text-emerald-300 uppercase tracking-wider text-[11px]">Weekly Audit &amp; Inspection Focus</div>
+                <p className="text-zinc-300 leading-relaxed">{profile.auditFocus}</p>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Compact Manual Contents Index (Full text accessible in interactive viewer & downloaded Word/PDF) */}
+        <section className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 sm:p-8 space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h2 className="text-xl font-bold text-white">
+              {kit.name} Manual Table of Contents ({kit.verifiedPageCount} Pages)
+            </h2>
+            <span className="text-xs font-mono text-emerald-400">
+              {kit.companyPolicies.length} Policies • {kit.comprehensiveSops.length} SOPs • {kit.dailyChecklists.length} Checklists
             </span>
-            <h2 className="text-2xl font-bold text-white mt-1">
-              {kit.name} Statutory Policies &amp; Governance ({kit.companyPolicies.length} Clauses)
-            </h2>
-            <p className="text-xs text-zinc-400 mt-1">
-              Every policy clause included in the {kit.name} handbook maps directly to applicable federal and industry compliance standards.
-            </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {kit.companyPolicies.map((pol) => (
-              <div key={pol.code} className="rounded-xl border border-zinc-800 bg-zinc-950 p-5 space-y-2">
-                <div className="flex items-center justify-between gap-2 text-[11px]">
-                  <span className="font-mono font-bold text-emerald-400">{pol.code}</span>
-                  <span className="text-zinc-500">{pol.category}</span>
-                </div>
-                <h3 className="text-sm font-bold text-white">{pol.name}</h3>
-                <p className="text-xs text-zinc-400 leading-relaxed">{pol.purpose}</p>
-                <div className="pt-2 border-t border-zinc-900 text-[11px] text-zinc-500">
-                  <strong className="text-zinc-300">Legal Reference:</strong> {pol.statutoryLegalReference}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Complete SOP Procedure Directory (SSR) */}
-        <section className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-8 space-y-6">
-          <div>
-            <h2 className="text-2xl font-bold text-white">
-              Included {kit.name} Standard Operating Procedures ({kit.comprehensiveSops.length} SOPs)
-            </h2>
-            <p className="text-xs text-zinc-400 mt-1">
-              Step-by-step operational protocols engineered for {kit.industry} teams to cut onboarding time by an average of {kit.averageOnboardingReductionDays} days.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {kit.comprehensiveSops.map((sop) => (
-              <div key={sop.code} className="rounded-xl border border-zinc-800 bg-zinc-950 p-5 space-y-2">
-                <div className="flex items-center justify-between gap-2 text-[11px]">
-                  <span className="font-mono font-bold text-emerald-400">{sop.code}</span>
-                  <span className="text-zinc-500">{sop.department} • {sop.frequency}</span>
-                </div>
-                <h3 className="text-sm font-bold text-white">{sop.title}</h3>
-                <p className="text-xs text-zinc-400 leading-relaxed">{sop.objective}</p>
-                <div className="space-y-1 pt-1 text-[11px] text-zinc-500">
-                  <div>
-                    <strong className="text-zinc-300">Owner:</strong> {sop.responsibility}
-                  </div>
-                  <div>
-                    <strong className="text-zinc-300">Verification:</strong> {sop.verificationStandard}
-                  </div>
-                  <div>
-                    <strong className="text-zinc-300">Standard:</strong> {sop.regulatoryStandard}
-                  </div>
-                </div>
-              </div>
-            ))}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-4 space-y-2">
+              <h3 className="font-bold text-white text-sm">Governance &amp; HR Policies</h3>
+              <ul className="space-y-1.5 text-zinc-400">
+                {kit.companyPolicies.map((pol) => (
+                  <li key={pol.code} className="flex items-start gap-2">
+                    <span className="font-mono text-emerald-400 shrink-0">{pol.code}</span>
+                    <span className="text-zinc-300">{pol.name}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-4 space-y-2">
+              <h3 className="font-bold text-white text-sm">Standard Operating Procedures</h3>
+              <ul className="space-y-1.5 text-zinc-400">
+                {kit.comprehensiveSops.map((sop) => (
+                  <li key={sop.code} className="flex items-start gap-2">
+                    <span className="font-mono text-emerald-400 shrink-0">{sop.code}</span>
+                    <span className="text-zinc-300">{sop.title}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
-
-        {/* Daily Shift Checklists (SSR) */}
-        {kit.dailyChecklists && kit.dailyChecklists.length > 0 && (
-          <section className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-8 space-y-6">
-            <div>
-              <h2 className="text-2xl font-bold text-white">
-                {kit.name} Shift Audit Punchlists ({kit.dailyChecklists.length} Checklists)
-              </h2>
-              <p className="text-xs text-zinc-400 mt-1">
-                Printable opening, shift-change, and closing checklists tailored to {kit.name} teams.
-              </p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {kit.dailyChecklists.map((chk, cIdx) => (
-                <div key={cIdx} className="rounded-xl border border-zinc-800 bg-zinc-950 p-5 space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-sm font-bold text-white">{chk.name}</h3>
-                    <span className="text-[11px] font-mono text-emerald-400">{chk.shiftTime}</span>
-                  </div>
-                  <div className="text-[11px] text-zinc-400">
-                    Responsible Role: <strong className="text-zinc-200">{chk.responsibleRole}</strong>
-                  </div>
-                  <ul className="space-y-1.5 text-xs text-zinc-400 list-disc pl-4">
-                    {chk.tasks.map((task, tIdx) => (
-                      <li key={tIdx}>{task}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* 90-Day New Hire Onboarding Roadmap (SSR) */}
-        {kit.onboardingRoadmap && kit.onboardingRoadmap.length > 0 && (
-          <section className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-8 space-y-6">
-            <div>
-              <h2 className="text-2xl font-bold text-white">
-                {kit.name} New-Hire Onboarding Roadmap
-              </h2>
-              <p className="text-xs text-zinc-400 mt-1">
-                Structured milestones to cut new employee training time by {kit.averageOnboardingReductionDays} days.
-              </p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {kit.onboardingRoadmap.map((ms, mIdx) => (
-                <div key={mIdx} className="rounded-xl border border-zinc-800 bg-zinc-950 p-5 space-y-2">
-                  <div className="text-xs font-mono font-bold text-emerald-400">{ms.dayWindow}</div>
-                  <h3 className="text-sm font-bold text-white">{ms.learningObjective}</h3>
-                  <ul className="space-y-1 text-xs text-zinc-400 list-disc pl-4">
-                    {ms.deliverables.map((del, dIdx) => (
-                      <li key={dIdx}>{del}</li>
-                    ))}
-                  </ul>
-                  <div className="pt-2 border-t border-zinc-900 text-[11px] text-zinc-400">
-                    <strong className="text-zinc-200">Sign-Off Criterion:</strong> {ms.evaluationCriterion}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
 
         {/* Industry FAQ */}
         <section className="space-y-4">
