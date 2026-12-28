@@ -65,6 +65,7 @@ export default function Footer() {
             © {new Date().getFullYear()} OpsManual Pro. All rights reserved. Built for operational excellence &amp; B2B compliance.
           </div>
           <div className="flex flex-wrap items-center gap-4">
+            <Link href="/guides" className="hover:text-emerald-400 transition">SOP Guides</Link>
             <Link href="/about" className="hover:text-slate-300 transition">About Us</Link>
             <Link href="/contact" className="hover:text-slate-300 transition">Contact</Link>
             <Link href="/disclaimer" className="hover:text-slate-300 transition">Disclaimer &amp; Refund</Link>

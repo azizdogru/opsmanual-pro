@@ -27,6 +27,9 @@ export default function Navbar() {
           <Link href="/#compliance" className="hover:text-emerald-400 transition-colors">
             OSHA / HR Compliance
           </Link>
+          <Link href="/guides" className="hover:text-emerald-400 transition-colors">
+            Guides
+          </Link>
           <Link href="/#pricing" className="hover:text-emerald-400 transition-colors">
             Pricing
           </Link>
