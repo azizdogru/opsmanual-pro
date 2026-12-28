@@ -54,9 +54,7 @@ export default function DisclaimerPage() {
             <strong>all digital downloads are final and non-refundable once delivered</strong>. Full refunds are issued
             strictly in the following verified cases within <strong>14 days</strong>: (1) a technical error prevented
             file generation or download and cannot be resolved by support, or (2) an accidental duplicate charge occurred. Contact{' '}
-            <a href="mailto:support@legaldeliveryportal.com" className="text-blue-400 underline hover:text-blue-300">
-              support@legaldeliveryportal.com
-            </a>{' '}
+            <a href="/contact" className="text-blue-400 underline hover:text-blue-300">our online Contact Form</a>{' '}
             or our{' '}
             <Link href="/contact" className="text-blue-400 underline hover:text-blue-300">
               Support Desk

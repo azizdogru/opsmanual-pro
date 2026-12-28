@@ -69,6 +69,7 @@ export default function IndustryKitPage({ params }: Props) {
   const softwareSchema = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
+    dateModified: '2026-12-28',
     name: `${kit.name} SOP & Employee Handbook Kit`,
     description:
       kit.metaDescription ||

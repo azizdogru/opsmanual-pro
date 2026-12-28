@@ -29,7 +29,7 @@ export default function ContactPage() {
       }
       setSubmittedRef(data.refId || 'CONFIRMED');
     } catch (err: any) {
-      setError(err?.message || 'Failed to submit. Please email support@legaldeliveryportal.com directly.');
+      setError(err?.message || 'Failed to submit. Please try again in a moment.');
     } finally {
       setSubmitting(false);
     }
@@ -45,22 +45,19 @@ export default function ContactPage() {
           </span>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Contact Support</h1>
           <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-            Need help with a PDF download, receipt, address edit, or refund request? Send us a message below or email{' '}
-            <a href="mailto:support@legaldeliveryportal.com" className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-400 hover:underline">
-              support@legaldeliveryportal.com
-            </a>.
+            Need help with a PDF download, receipt, address edit, or refund request? Send us a message using the form below and our support desk will respond directly to your email.
           </p>
         </div>
 
         <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <div className="text-xs font-bold text-white">Direct Support Email</div>
+            <div className="text-xs font-bold text-white">Support Response Window</div>
             <div className="text-xs text-slate-400">Typical response time: within 24 hours (Mon–Sat)</div>
           </div>
-          <a href="mailto:support@legaldeliveryportal.com" className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-400 hover:underline">
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-400">
             <Mail className="w-4 h-4" />
-            <span>support@legaldeliveryportal.com</span>
-          </a>
+            <span>Tracked Ticket Desk</span>
+          </span>
         </div>
 
         <div className="rounded-2xl border border-slate-800 bg-slate-900/90 p-6 sm:p-8 shadow-xl space-y-5">

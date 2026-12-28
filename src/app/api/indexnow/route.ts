@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 
 export async function GET() {
   const host = 'opsmanual-pro.vercel.app';
-  const key = '8f3e2a9b6c1d4e7f8a0b2c4d6e8f1a3b';
+  const key = 'fdda058a17a3f690e7b94e3379f845bf';
   const keyLocation = `https://${host}/${key}.txt`;
 
   const urls = [
